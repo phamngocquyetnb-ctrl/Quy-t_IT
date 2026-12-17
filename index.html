@@ -374,7 +374,7 @@
                 <th>Toán</th>
                 <th>Đọc sách</th>
                 <th>HĐTN / SH</th>
-                <th style="width:68px;">Xóa</th>
+                <th style="width:140px;">Thao tác</th>
               </tr>
             </thead>
             <tbody id="classTbody"></tbody>
@@ -463,6 +463,12 @@
           </div>
         </div>
 
+        <div class="stat-row" style="margin-top:8px;">
+          <div class="stat-tile"><div class="st-lbl">TỔNG SỐ NHIỆM VỤ</div><div class="st-val" id="tStatTotal">0</div></div>
+          <div class="stat-tile"><div class="st-lbl">ĐÃ HOÀN THÀNH</div><div class="st-val" style="color:#16a34a;" id="tStatDone">0</div></div>
+          <div class="stat-tile"><div class="st-lbl">ĐANG THỰC HIỆN</div><div class="st-val" style="color:#2563eb;" id="tStatDoing">0</div></div>
+          <div class="stat-tile"><div class="st-lbl">CHƯA HOÀN THÀNH</div><div class="st-val" style="color:#dc2626;" id="tStatTodo">0</div></div>
+        </div>
         <div class="save-toast-bar" id="taskSaveToast">
           <span id="taskSaveToastText">✅ Dữ liệu Kế hoạch & Công việc đã sẵn sàng.</span>
           <button class="btn-green" style="padding:5px 10px;font-size:11.5px;" onclick="saveAllTasksToast()">💾 Lưu công việc</button>
@@ -671,6 +677,55 @@
     </div>
   </div>
 
+
+  <!-- Modal Sửa Thông tin Học sinh (V11) -->
+  <div class="modal-bg" id="stuEditModal" onclick="if(event.target===this)closeEditStuModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:16px;font-weight:800;color:#0f172a;">✏️ Sửa thông tin học sinh lớp 1C</h3>
+        <button class="btn-soft" onclick="closeEditStuModal()">Đóng</button>
+      </div>
+      <input type="hidden" id="editStuStt" value="" />
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;background:#fff;border:none;padding:0;margin-bottom:12px;">
+        <div class="form-field" style="grid-column:span 2;">
+          <label>Họ và tên học sinh *</label>
+          <input type="text" id="editStuName" />
+        </div>
+        <div class="form-field">
+          <label>Mã định danh Bộ GD&ĐT</label>
+          <input type="text" id="editStuCode" />
+        </div>
+        <div class="form-field">
+          <label>Ngày sinh (dd/mm/yyyy)</label>
+          <input type="text" id="editStuDob" />
+        </div>
+        <div class="form-field">
+          <label>Giới tính</label>
+          <select id="editStuGen">
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>SĐT liên hệ phụ huynh</label>
+          <input type="text" id="editStuPhone" />
+        </div>
+        <div class="form-field">
+          <label>Dân tộc</label>
+          <input type="text" id="editStuEthnic" placeholder="Kinh" />
+        </div>
+        <div class="form-field">
+          <label>Trạng thái học tập</label>
+          <input type="text" id="editStuStatus" placeholder="Đang học" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn-soft" onclick="closeEditStuModal()">Hủy</button>
+        <button class="btn-green" onclick="saveEditStuModal()">💾 Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Firebase & PWA -->
   <div class="modal-bg" id="syncModal" onclick="if(event.target===this)closeSync()">
     <div class="modal-box">
@@ -698,7 +753,7 @@
   </div>
 
   <script>
-    const KEY = "D_1C_ORANGE_V10";
+    const KEY = "D_1C_ORANGE_V11";
     const SEED = {"students": [{"stt": 1, "ma_dd": "7775852617", "ho_ten": "Võ Bình An", "ngay_sinh": "02/04/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0348845209", "so_buoi": "10 buổi/tuần"}, {"stt": 2, "ma_dd": "7775852608", "ho_ten": "Võ Phan Tú Anh", "ngay_sinh": "14/06/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0984493643", "so_buoi": "10 buổi/tuần"}, {"stt": 3, "ma_dd": "7768100444", "ho_ten": "Anschutz Nguyễn Thiên Bảo", "ngay_sinh": "02/09/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0919545511", "so_buoi": "10 buổi/tuần"}, {"stt": 4, "ma_dd": "7762267383", "ho_ten": "Phan Cát Linh Đan", "ngay_sinh": "13/02/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0382167897", "so_buoi": "10 buổi/tuần"}, {"stt": 5, "ma_dd": "3676289991", "ho_ten": "Lương Hoàng Khải", "ngay_sinh": "08/02/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0973421425", "so_buoi": "10 buổi/tuần"}, {"stt": 6, "ma_dd": "7769542656", "ho_ten": "Nguyễn Ngọc Kim Khánh", "ngay_sinh": "12/02/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0368176137", "so_buoi": "10 buổi/tuần"}, {"stt": 7, "ma_dd": "7762283528", "ho_ten": "Võ Đăng Khôi", "ngay_sinh": "29/11/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0794182200", "so_buoi": "10 buổi/tuần"}, {"stt": 8, "ma_dd": "7763668268", "ho_ten": "Nguyễn Tuấn Kiệt", "ngay_sinh": "22/11/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0903917721", "so_buoi": "10 buổi/tuần"}, {"stt": 9, "ma_dd": "7768103929", "ho_ten": "Kim Ngô Hải Ngọc", "ngay_sinh": "04/10/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0914050600", "so_buoi": "10 buổi/tuần"}, {"stt": 10, "ma_dd": "7762790794", "ho_ten": "Lê Huỳnh Thiên Phúc", "ngay_sinh": "06/06/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0358197134", "so_buoi": "10 buổi/tuần"}, {"stt": 11, "ma_dd": "7768100446", "ho_ten": "Lê Ngọc Kim Sa", "ngay_sinh": "20/06/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0918228811", "so_buoi": "10 buổi/tuần"}, {"stt": 12, "ma_dd": "7753296714", "ho_ten": "Võ Thanh Sang", "ngay_sinh": "16/09/2019", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0933578329", "so_buoi": "10 buổi/tuần"}, {"stt": 13, "ma_dd": "8975852614", "ho_ten": "Thái Thuận Thảo", "ngay_sinh": "16/12/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0947461307", "so_buoi": "10 buổi/tuần"}, {"stt": 14, "ma_dd": "7775852629", "ho_ten": "Lương Huỳnh Cát Tường", "ngay_sinh": "16/04/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0369798990", "so_buoi": "10 buổi/tuần"}, {"stt": 15, "ma_dd": "7775693394", "ho_ten": "Trần Nguyễn Cát Tường", "ngay_sinh": "19/11/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0384909984", "so_buoi": "10 buổi/tuần"}, {"stt": 16, "ma_dd": "7780135571", "ho_ten": "Nguyễn Nam Vương", "ngay_sinh": "30/08/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0394672082", "so_buoi": "10 buổi/tuần"}, {"stt": 17, "ma_dd": "7775879257", "ho_ten": "Đoàn Hữu Đức", "ngay_sinh": "24/04/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0977023403", "so_buoi": "10 buổi/tuần"}, {"stt": 18, "ma_dd": "7762525509", "ho_ten": "Lê Khả Hân", "ngay_sinh": "03/12/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0949370099", "so_buoi": "10 buổi/tuần"}, {"stt": 19, "ma_dd": "7769690812", "ho_ten": "Nguyễn Hà My", "ngay_sinh": "02/12/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0366746676", "so_buoi": "10 buổi/tuần"}, {"stt": 20, "ma_dd": "7760221117", "ho_ten": "Nguyễn Ngọc Mỹ Ái", "ngay_sinh": "21/02/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0931986696", "so_buoi": "10 buổi/tuần"}, {"stt": 21, "ma_dd": "7762790478", "ho_ten": "Trương Minh Anh", "ngay_sinh": "25/09/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0987594294", "so_buoi": "10 buổi/tuần"}, {"stt": 22, "ma_dd": "7782739248", "ho_ten": "Trần Vương Hải Yến", "ngay_sinh": "15/10/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0778622996", "so_buoi": "10 buổi/tuần"}, {"stt": 23, "ma_dd": "7768113673", "ho_ten": "Nguyễn Gia Khôi", "ngay_sinh": "22/08/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0988130100", "so_buoi": "10 buổi/tuần"}, {"stt": 24, "ma_dd": "7768103942", "ho_ten": "Trần Thiên Ý", "ngay_sinh": "15/06/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0967910051", "so_buoi": "10 buổi/tuần"}, {"stt": 25, "ma_dd": "7762283531", "ho_ten": "Nguyễn Bình An", "ngay_sinh": "28/11/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0965755587", "so_buoi": "10 buổi/tuần"}, {"stt": 26, "ma_dd": "7762790472", "ho_ten": "Nguyễn Gia Bảo", "ngay_sinh": "24/11/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0339657338", "so_buoi": "10 buổi/tuần"}, {"stt": 27, "ma_dd": "7762267386", "ho_ten": "Mai Minh Khuê", "ngay_sinh": "14/06/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0982422564", "so_buoi": "10 buổi/tuần"}, {"stt": 28, "ma_dd": "7762525513", "ho_ten": "Huỳnh Ngọc An Nhiên", "ngay_sinh": "20/10/2020", "gioi_tinh": "Nữ", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0812518048", "so_buoi": "10 buổi/tuần"}, {"stt": 29, "ma_dd": "7762267379", "ho_ten": "Lê Hoàng Phúc", "ngay_sinh": "13/07/2020", "gioi_tinh": "Nam", "dan_toc": "Kinh", "trang_thai": "Đang học", "sdt": "0369720163", "so_buoi": "10 buổi/tuần"}], "tkb": [{"session": "Sáng", "period": "Đầu giờ", "time": "7h10 - 7h30", "kind": "period", "days": {"Thứ 2": {"subject": "TD buổi sáng & 10p đầu giờ", "taughtByDuong": true, "group": "duong"}, "Thứ 3": {"subject": "TD buổi sáng & 10p đầu giờ", "taughtByDuong": true, "group": "duong"}, "Thứ 4": {"subject": "TD buổi sáng & 10p đầu giờ", "taughtByDuong": true, "group": "duong"}, "Thứ 5": {"subject": "TD buổi sáng & 10p đầu giờ", "taughtByDuong": true, "group": "duong"}, "Thứ 6": {"subject": "TD buổi sáng & 10p đầu giờ", "taughtByDuong": true, "group": "duong"}}}, {"session": "Sáng", "period": "Tiết 1", "time": "7h30 - 8h05", "kind": "period", "days": {"Thứ 2": {"subject": "Chào cờ", "taughtByDuong": true, "group": "duong"}, "Thứ 3": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 4": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 5": {"subject": "Tiếng anh\nNgười nước ngoài", "taughtByDuong": false, "group": "foreign"}, "Thứ 6": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}}}, {"session": "Sáng", "period": "Tiết 2", "time": "8h10 - 8h45", "kind": "period", "days": {"Thứ 2": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 3": {"subject": "Tự nhiên xã hội", "taughtByDuong": false, "group": "other"}, "Thứ 4": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 5": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 6": {"subject": "Thể dục", "taughtByDuong": false, "group": "other"}}}, {"session": "Sáng", "period": "Ra chơi", "time": "8h45 - 9h05", "kind": "break", "days": {}}, {"session": "Sáng", "period": "Tiết 3", "time": "9h05 - 9h40", "kind": "period", "days": {"Thứ 2": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 3": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 4": {"subject": "Tiếng anh\nNgười nước ngoài", "taughtByDuong": false, "group": "foreign"}, "Thứ 5": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 6": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}}}, {"session": "Sáng", "period": "Tiết 4", "time": "9h45 - 10h20", "kind": "period", "days": {"Thứ 2": {"subject": "Tiếng anh", "taughtByDuong": false, "group": "other"}, "Thứ 3": {"subject": "Toán", "taughtByDuong": true, "group": "duong"}, "Thứ 4": {"subject": "Tiếng anh", "taughtByDuong": false, "group": "other"}, "Thứ 5": {"subject": "Toán", "taughtByDuong": true, "group": "duong"}, "Thứ 6": {"subject": "Sinh hoạt", "taughtByDuong": true, "group": "duong"}}}, {"session": "Sáng", "period": "Tiết 5", "time": "10h25 - 11h00", "kind": "period", "days": {"Thứ 2": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}, "Thứ 3": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}, "Thứ 4": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}, "Thứ 5": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}, "Thứ 6": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}}}, {"session": "Chiều", "period": "Tiết 1", "time": "14h00 - 14h35", "kind": "period", "days": {"Thứ 2": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 3": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 4": {"subject": "Mĩ thuật", "taughtByDuong": false, "group": "other"}, "Thứ 5": {"subject": "Tự nhiên xã hội", "taughtByDuong": false, "group": "other"}, "Thứ 6": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}}}, {"session": "Chiều", "period": "Tiết 2", "time": "14h40 - 15h15", "kind": "period", "days": {"Thứ 2": {"subject": "Toán", "taughtByDuong": true, "group": "duong"}, "Thứ 3": {"subject": "Đọc sách", "taughtByDuong": true, "group": "duong"}, "Thứ 4": {"subject": "Âm nhạc", "taughtByDuong": false, "group": "other"}, "Thứ 5": {"subject": "Tiếng Việt", "taughtByDuong": true, "group": "duong"}, "Thứ 6": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}}}, {"session": "Chiều", "period": "Ra chơi", "time": "15h15 - 15h35", "kind": "break", "days": {}}, {"session": "Chiều", "period": "Tiết 3", "time": "15h35 - 16h10", "kind": "period", "days": {"Thứ 2": {"subject": "HĐTN", "taughtByDuong": true, "group": "duong"}, "Thứ 3": {"subject": "Thể dục", "taughtByDuong": false, "group": "other"}, "Thứ 4": {"subject": "Sinh hoạt đội", "taughtByDuong": false, "group": "other"}, "Thứ 5": {"subject": "TCTV", "taughtByDuong": false, "group": "other"}, "Thứ 6": {"subject": "Trống tiết / Tự quản", "taughtByDuong": false, "group": "free"}}}], "tasks": [{"id": 1, "name": "Xây dựng và thực hiện kế hoạch giáo dục, kế hoạch bài dạy", "output": "- 100% kế hoạch bài dạy được xây dựng đầy đủ, đúng tiến độ, bám sát yêu cầu cần đạt; điều chỉnh phù hợp với đối tượng học sinh và lồng ghép, tích hợp đầy đủ các nội dung giáo dục theo quy định, phù hợp với từng môn học, bài học..", "deadline": "15/12/2026", "type": "Thường xuyên", "evidence": "- Kế hoạch bài dạy từ tuần... đến tuần đã được cập nhật trên hệ thống EDOC và được BGH kiểm tra, phê duyệt.\nNội dung lồng ghép, tích hợp được thể hiện trong kế hoạch bài dạy phù hợp với từng môn học, bài học.\nHồ sơ kiểm tra, đánh giá kế hoạch bài dạy của tổ chuyên môn và BGH.", "done": false}, {"id": 2, "name": "Tham gia sinh hoạt tổ chuyên môn; thực hiện các nội dung sau sinh hoạt; dạy chuyên đề và dự giờ chuyên đề.", "output": "Tham gia đầy đủ các buổi sinh hoạt tổ chuyên môn; thực hiện nghiêm túc các nội dung sau sinh hoạt; tham gia dạy, dự giờ chuyên đề theo kế hoạch, vận dụng hiệu quả vào giảng dạy.", "deadline": "20/12/2026", "type": "Thường xuyên", "evidence": "Biên bản sinh hoạt tổ chuyên môn; sổ ghi chép cá nhân; kế hoạch, hình ảnh dạy và dự giờ chuyên đề; phiếu dự giờ.", "done": false}, {"id": 3, "name": "Đánh giá học sinh tiểu học và cập nhật dữ liệu trên hệ thống", "output": "100% học sinh thuộc phạm vi phụ trách được đánh giá thường xuyên, định kỳ theo quy định; nhận xét phù hợp, dữ liệu chính xác và cập nhật đúng hạn.", "deadline": "20/12/2026", "type": "Thường xuyên", "evidence": "Hồ sơ đánh giá; dữ liệu CSDL ngành; báo cáo hoàn thành cập nhật.", "done": false}, {"id": 4, "name": "Thực hiện bồi dưỡng thường xuyên và tự bồi dưỡng chuyên môn", "output": "Hoàn thành nội dung bồi dưỡng được giao đúng thời hạn, đạt yêu cầu; có minh chứng vận dụng kiến thức vào hoạt động dạy học.", "deadline": "20/12/2026", "type": "Thường xuyên", "evidence": "- Kết quả học tập, chứng nhận (nếu có); \n- Minh chứng vận dụng.", "done": false}, {"id": 5, "name": "Thực hiện công tác chủ nhiệm; giáo dục hòa nhập, hỗ trợ học sinh; tổ chức cho học sinh tham gia các hoạt động ngoại khóa, trải nghiệm và phong trào thi đua.", "output": "Thực hiện đầy đủ công tác chủ nhiệm; quan tâm, hỗ trợ học sinh hòa nhập và học sinh có hoàn cảnh khó khăn; tổ chức, hướng dẫn 100% học sinh tham gia các hoạt động ngoại khóa, trải nghiệm, phong trào thi đua phù hợp với điều kiện và khả năng của từng em theo kế hoạch nhà trường.", "deadline": "15/12/2026", "type": "Thường xuyên", "evidence": "Sổ chủ nhiệm số; kế hoạch, hình ảnh các hoạt động; danh sách học sinh tham gia; hồ sơ theo dõi, hỗ trợ học sinh; các quyết định khen thưởng, giấy khen và kết quả đạt được trong các phong trào, hội thi (nếu có).", "done": false}, {"id": 6, "name": "Ứng dụng CNTT (thực hiện bài giảng số, bài tập, học liệu số) trong dạy học, giáo dục học sinh; xây dựng kho học liệu số trên EDUI.", "output": "100% bài dạy được ứng dụng CNTT phù hợp với nội dung và điều kiện thực tế; xây dựng, sử dụng và cập nhật bài giảng số, bài tập, học liệu số trên hệ thống EDUI theo kế hoạch, góp phần nâng cao chất lượng dạy học.", "deadline": "15/12/2026", "type": "Thường xuyên", "evidence": "Kế hoạch bài dạy; bài giảng số, bài tập và học liệu số trên EDUI; hình ảnh ứng dụng CNTT trong dạy học; thống kê số lượng học liệu số đã cập nhật.", "done": false}, {"id": 7, "name": "Xây dựng môi trường lớp học an toàn, thân thiện, hạnh phúc", "output": "100% học sinh được học tập trong môi trường an toàn, thân thiện, được tôn trọng và đối xử công bằng; lớp học xanh, sạch, đẹp; học sinh đoàn kết, tích cực tham gia các hoạt động, góp phần xây dựng lớp học hạnh phúc.", "deadline": "20/12/2026", "type": "Thường xuyên", "evidence": "Hình ảnh lớp học xanh, sạch, đẹp; hình ảnh hoạt động của giáo viên và học sinh; nội quy lớp học; kết quả các hoạt động xây dựng lớp học hạnh phúc.", "done": false}, {"id": 8, "name": "Bảo đảm an ninh, trật tự, an toàn trường học, phòng chống cháy nổ, giáo dục an toàn giao thông, an ninh mạng cho học sinh", "output": "100% học sinh được tuyên truyền, giáo dục kiến thức, kỹ năng về an toàn trường học, phòng cháy chữa cháy, an toàn giao thông và an toàn trên môi trường mạng; biết phòng tránh nguy cơ mất an toàn và thực hiện các quy định phù hợp với lứa tuổi.", "deadline": "20/12/2026", "type": "Thường xuyên", "evidence": "Kế hoạch bài dạy có lồng ghép nội dung giáo dục an toàn; hình ảnh tuyên truyền, hoạt động trải nghiệm; tài liệu giáo dục kỹ năng an toàn và kết quả tham gia của học sinh.", "done": false}, {"id": 9, "name": "Đổi mới phương pháp, hình thức tổ chức dạy học và kiểm tra, đánh giá học sinh.", "output": "100% bài dạy vận dụng phương pháp, hình thức tổ chức dạy học phù hợp, phát huy tính tích cực, chủ động của học sinh; thực hiện kiểm tra, đánh giá thường xuyên và định kỳ đúng quy định, đảm bảo khách quan, công bằng, phù hợp với từng đối tượng học sinh.", "deadline": "20/12/2027", "type": "Thường xuyên", "evidence": "Kế hoạch bài dạy; hình ảnh tổ chức hoạt động dạy học; hồ sơ kiểm tra, đánh giá học sinh; phiếu dự giờ và kết quả đánh giá tiết dạy.", "done": false}, {"id": 10, "name": "Đảm bảo ngày giờ công, chấp hành sự phân công của cấp trên; tích cực tham gia các hoạt động, phong trào do tổ chuyên môn, nhà trường và cấp trên tổ chức.", "output": "Đảm bảo ngày giờ công theo quy định; chấp hành nghiêm túc sự phân công của cấp trên; hoàn thành 100% nhiệm vụ được giao đúng tiến độ, đảm bảo chất lượng; tham gia đầy đủ, tích cực các hoạt động, phong trào, hội thi do tổ chuyên môn, nhà trường và cấp trên tổ chức.", "deadline": "21/12/2027", "type": "Thường xuyên", "evidence": "Bảng chấm công; lịch công tác; hồ sơ phân công nhiệm vụ; danh sách, hình ảnh tham gia các hoạt động; kết quả thực hiện nhiệm vụ; giấy khen, quyết định khen thưởng (nếu có).", "done": false}, {"id": 11, "name": "(Các nhiệm vụ, yêu cầu khác phát sinh trong Quý...)", "output": "Kết quả thực hiện các nhiệm vụ, yêu cầu phát sinh", "deadline": "25/12/2026", "type": "Đột xuất", "evidence": "Báo cáo/Văn bản về kết quả thực hiện các nhiệm vụ, yêu cầu phát sinh trong quý", "done": false}]};
 
     function makeDefaultFees(students) {
@@ -1048,6 +1103,45 @@
       document.getElementById("attSaveMsg").textContent = st.attMsg;
     }
 
+
+    function openEditStuModal(stt) {
+      var s = st.students.find(function (x) { return x.stt === stt; });
+      if (!s) return;
+      document.getElementById("editStuStt").value = String(s.stt);
+      document.getElementById("editStuName").value = s.ho_ten || "";
+      document.getElementById("editStuCode").value = s.ma_dd || "";
+      document.getElementById("editStuDob").value = s.ngay_sinh || "";
+      document.getElementById("editStuGen").value = s.gioi_tinh || "Nam";
+      document.getElementById("editStuPhone").value = s.sdt || "";
+      document.getElementById("editStuEthnic").value = s.dan_toc || "Kinh";
+      document.getElementById("editStuStatus").value = s.trang_thai || "Đang học";
+      document.getElementById("stuEditModal").classList.add("open");
+    }
+
+    function closeEditStuModal() {
+      document.getElementById("stuEditModal").classList.remove("open");
+    }
+
+    function saveEditStuModal() {
+      var stt = Number(document.getElementById("editStuStt").value);
+      var s = st.students.find(function (x) { return x.stt === stt; });
+      if (!s) return;
+      var name = document.getElementById("editStuName").value.trim();
+      if (!name) return alert("Vui lòng nhập họ tên học sinh.");
+      s.ho_ten = name;
+      s.ma_dd = document.getElementById("editStuCode").value.trim();
+      s.ngay_sinh = document.getElementById("editStuDob").value.trim();
+      s.gioi_tinh = document.getElementById("editStuGen").value;
+      s.sdt = document.getElementById("editStuPhone").value.trim();
+      s.dan_toc = document.getElementById("editStuEthnic").value.trim() || "Kinh";
+      s.trang_thai = document.getElementById("editStuStatus").value.trim() || "Đang học";
+      closeEditStuModal();
+      st.attMsg = "✅ Đã lưu thông tin học sinh \"" + s.ho_ten + "\" lúc " + new Date().toLocaleTimeString("vi-VN");
+      saveSt(true);
+      renderClass();
+      renderFees();
+    }
+
     function renderClass() {
       var q = (document.getElementById("stuFilter").value || "").toLowerCase().trim();
       document.getElementById("attSaveMsg").textContent = st.attMsg || "";
@@ -1065,7 +1159,10 @@
           '<td><input type="text" style="width:100%;" placeholder="Nhận xét Toán..." value="' + escAttr(s.toan || "") + '" onchange="setComment(' + s.stt + ', \'toan\', this.value)" /></td>' +
           '<td><input type="text" style="width:100%;" placeholder="Nhận xét Đọc..." value="' + escAttr(s.docsach || "") + '" onchange="setComment(' + s.stt + ', \'docsach\', this.value)" /></td>' +
           '<td><input type="text" style="width:100%;" placeholder="HĐTN / SH..." value="' + escAttr(s.hdtn || "") + '" onchange="setComment(' + s.stt + ', \'hdtn\', this.value)" /></td>' +
-          '<td style="text-align:center;"><button class="btn-danger-sm" onclick="delStu(' + s.stt + ')">Xóa</button></td>' +
+          '<td style="text-align:center;white-space:nowrap;">' +
+            '<button class="btn-edit-sm" onclick="openEditStuModal(' + s.stt + ')">Sửa</button> ' +
+            '<button class="btn-danger-sm" onclick="delStu(' + s.stt + ')">Xóa</button>' +
+          '</td>' +
           '</tr>';
       }).join("");
     }
@@ -1301,6 +1398,14 @@
 
     function renderTasks() {
       renderWeekConfig();
+      var totalT = st.tasks.length;
+      var doneT = st.tasks.filter(function (t) { return t.status === "done" || t.done; }).length;
+      var doingT = st.tasks.filter(function (t) { return !t.done && t.status === "doing"; }).length;
+      var todoT = totalT - doneT - doingT;
+      if (document.getElementById("tStatTotal")) document.getElementById("tStatTotal").textContent = totalT + " nhiệm vụ";
+      if (document.getElementById("tStatDone")) document.getElementById("tStatDone").textContent = doneT + " hoàn thành";
+      if (document.getElementById("tStatDoing")) document.getElementById("tStatDoing").textContent = doingT + " đang làm";
+      if (document.getElementById("tStatTodo")) document.getElementById("tStatTodo").textContent = todoT + " chưa xong";
       var tbody = document.getElementById("taskTbody");
       if (!tbody) return;
       tbody.innerHTML = st.tasks.map(function (t) {
